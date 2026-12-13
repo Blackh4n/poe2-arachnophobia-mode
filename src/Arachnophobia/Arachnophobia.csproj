@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<Version>1.0.0</Version>
+		<AssemblyTitle>PoE2 Arachnophobia Mode</AssemblyTitle>
+		<ApplicationManifest>app.manifest</ApplicationManifest>
+		<PublishAot>true</PublishAot>
+		<OptimizationPreference>Size</OptimizationPreference>
+		<InvariantGlobalization>true</InvariantGlobalization>
+		<EventSourceSupport>false</EventSourceSupport>
+		<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+		<DebugType>none</DebugType>
+		<AllowedReferenceRelatedFileExtensions>none</AllowedReferenceRelatedFileExtensions>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\vendor\LibGGPK3\LibBundle3\LibBundle3.csproj" />
+		<None Include="..\..\vendor\release\win-x64\oo2core.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+	</ItemGroup>
+
+</Project>
