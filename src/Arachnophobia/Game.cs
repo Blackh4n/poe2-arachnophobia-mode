@@ -1,4 +1,4 @@
-using System.Diagnostics;
+using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 
 using Microsoft.Win32;
@@ -37,13 +37,27 @@ static partial class Game
 		throw new UserError($"Path of Exile 2 was not found in '{folder}'. Select the game installation folder, the one that contains the 'Bundles2' folder.");
 	}
 
-	public static void EnsureNotRunning()
+	public static unsafe void EnsureNotRunning()
 	{
-		var running = Process.GetProcesses()
-			.Where(p => p.ProcessName.StartsWith("PathOfExile", StringComparison.OrdinalIgnoreCase))
-			.Select(p => p.ProcessName)
-			.ToArray();
-		if (running.Length > 0)
+		var snapshot = Native.CreateToolhelp32Snapshot(Native.TH32CS_SNAPPROCESS, 0);
+		if (snapshot == -1)
+			throw new UserError($"Could not check whether Path of Exile is running (Windows error {Marshal.GetLastPInvokeError()}). Close the game completely, then try again.");
+		var running = new List<string>();
+		try
+		{
+			var entry = new Native.PROCESSENTRY32W { dwSize = (uint)sizeof(Native.PROCESSENTRY32W) };
+			for (var found = Native.Process32First(snapshot, ref entry); found != 0; found = Native.Process32Next(snapshot, ref entry))
+			{
+				var name = new string(entry.szExeFile);
+				if (name.StartsWith("PathOfExile", StringComparison.OrdinalIgnoreCase))
+					running.Add(Path.GetFileNameWithoutExtension(name));
+			}
+		}
+		finally
+		{
+			Native.CloseHandle(snapshot);
+		}
+		if (running.Count > 0)
 			throw new UserError($"Path of Exile is running ({string.Join(", ", running)}). Close the game completely, then try again.");
 	}
 

@@ -16,6 +16,7 @@ static unsafe partial class Native
 	public const uint ODS_SELECTED = 0x0001, ODS_DISABLED = 0x0004, ODS_FOCUS = 0x0010;
 	public const uint DT_CENTER = 0x0001, DT_VCENTER = 0x0004, DT_SINGLELINE = 0x0020;
 	public const int CW_USEDEFAULT = unchecked((int)0x80000000), SW_SHOW = 5, IDC_ARROW = 32512, TRANSPARENT = 1;
+	public const uint TH32CS_SNAPPROCESS = 0x00000002;
 	public const int DWMWA_USE_IMMERSIVE_DARK_MODE = 20, DWMWA_CAPTION_COLOR = 35, DWMWA_TEXT_COLOR = 36;
 
 	[StructLayout(LayoutKind.Sequential)]
@@ -82,10 +83,37 @@ static unsafe partial class Native
 		public nuint itemData;
 	}
 
+	[StructLayout(LayoutKind.Sequential)]
+	public struct PROCESSENTRY32W
+	{
+		public uint dwSize;
+		public uint cntUsage;
+		public uint th32ProcessID;
+		public nuint th32DefaultHeapID;
+		public uint th32ModuleID;
+		public uint cntThreads;
+		public uint th32ParentProcessID;
+		public int pcPriClassBase;
+		public uint dwFlags;
+		public fixed char szExeFile[260];
+	}
+
 	public static uint Rgb(byte r, byte g, byte b) => r | ((uint)g << 8) | ((uint)b << 16);
 
 	[LibraryImport("kernel32.dll", EntryPoint = "GetModuleHandleW")]
 	public static partial nint GetModuleHandle(nint name);
+
+	[LibraryImport("kernel32.dll", SetLastError = true)]
+	public static partial nint CreateToolhelp32Snapshot(uint flags, uint processId);
+
+	[LibraryImport("kernel32.dll", EntryPoint = "Process32FirstW")]
+	public static partial int Process32First(nint snapshot, ref PROCESSENTRY32W entry);
+
+	[LibraryImport("kernel32.dll", EntryPoint = "Process32NextW")]
+	public static partial int Process32Next(nint snapshot, ref PROCESSENTRY32W entry);
+
+	[LibraryImport("kernel32.dll")]
+	public static partial int CloseHandle(nint handle);
 
 	[LibraryImport("kernel32.dll")]
 	public static partial nint GlobalAlloc(uint flags, nuint bytes);

@@ -8,6 +8,10 @@
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 		<Version>1.0.0</Version>
 		<AssemblyTitle>PoE2 Arachnophobia Mode</AssemblyTitle>
+		<Product>PoE2 Arachnophobia Mode</Product>
+		<Authors>Blackh4n</Authors>
+		<Company>Blackh4n</Company>
+		<Copyright>Copyright (c) 2026 Blackh4n</Copyright>
 		<ApplicationManifest>app.manifest</ApplicationManifest>
 		<PublishAot>true</PublishAot>
 		<OptimizationPreference>Size</OptimizationPreference>
@@ -21,6 +25,17 @@
 	<ItemGroup>
 		<ProjectReference Include="..\..\vendor\LibGGPK3\LibBundle3\LibBundle3.csproj" />
 		<None Include="..\..\vendor\release\win-x64\oo2core.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<DirectPInvoke Include="user32" />
+		<DirectPInvoke Include="gdi32" />
+		<DirectPInvoke Include="dwmapi" />
+		<DirectPInvoke Include="uxtheme" />
+		<NativeLibrary Include="user32.lib" />
+		<NativeLibrary Include="gdi32.lib" />
+		<NativeLibrary Include="dwmapi.lib" />
+		<NativeLibrary Include="uxtheme.lib" />
 	</ItemGroup>
 
 </Project>
