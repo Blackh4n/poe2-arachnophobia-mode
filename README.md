@@ -53,12 +53,12 @@ If you see one of the unchecked enemies and it looks right, let me know by openi
 - [ ] Soot Weaver
 - [ ] Black Strider (Runemarked)
 - [ ] Cinder Spider
-- [ ] Slab-clotted Crawler
+- [x] Slab-clotted Crawler
 - [ ] Bloated Crawler
 - [ ] Viscid Crawler
 - [ ] Bloated Crawler (Tumour)
 - [ ] Writhing Terror
-- [ ] Congealed Crawler
+- [x] Congealed Crawler
 - [ ] Boneflesh Crawler
 - [ ] Krell Throatgnasher
 - [ ] Skullbearer
